@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا — أمورو | Contact — Amoro Travel</title>
+<meta name="description" content="تواصل مع فريق أمورو لبدء تخطيط رحلتك. Get in touch with the Amoro team to start planning your trip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu" data-ar-aria-label="فتح القائمة">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo-word" data-ar="أمورو للسفر والسياحة">Amoro</span>
+      <span class="logo-sub" data-ar="سفر">Travel</span>
+    </a>
+  </div>
+
+  <div class="nav-panel" id="navPanel">
+    <div class="container nav-panel-inner">
+      <div class="nav-links">
+        <a href="index.html" data-ar="الرئيسية">Home</a>
+        <a href="destinations.html" data-ar="الوجهات">Destinations</a>
+        <a href="packages.html" data-ar="الباقات">Packages</a>
+        <a href="about.html" data-ar="من نحن">About</a>
+        <a href="contact.html" aria-current="page" data-ar="تواصل معنا">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button">EN</button>
+        <a href="contact.html" class="nav-cta" data-ar="خطط رحلتك">Plan a trip</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <span class="eyebrow" data-ar="تواصل معنا">Get in touch</span>
+  <h1 data-ar="حدثنا عن الرحلة التي تتخيلها">Tell us about the trip you're imagining</h1>
+  <p data-ar="رسالة قصيرة كافية للبدء — الوجهة، الموعد التقريبي، وعدد المسافرين. سنرد خلال يومي عمل.">A short message is enough to start — destination, rough dates, and how many travelers. We reply within two business days.</p>
+</header>
+
+<section>
+  <div class="container contact-grid">
+
+    <div>
+      <span class="section-eyebrow" data-ar="طرق التواصل">Reach us directly</span>
+      <h2 class="section-title" data-ar="اختر ما يناسبك">Whichever works for you</h2>
+      <ul class="contact-info-list">
+        <li>
+          <span class="ci-label" data-ar="البريد الإلكتروني">Email</span>
+          <a href="mailto:hello@amoro-travel.demo">hello@amoro-travel.demo</a>
+        </li>
+        <li>
+          <span class="ci-label" data-ar="الهاتف والواتساب">Phone &amp; WhatsApp</span>
+          <a href="tel:+9647701234567" dir="ltr">+964 770 123 4567</a>
+        </li>
+        <li>
+          <span class="ci-label" data-ar="ساعات العمل">Hours</span>
+          <span data-ar="السبت–الخميس، ٩ص–٦م">Saturday–Thursday, 9am–6pm</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <form class="contact-form" onsubmit="return false;">
+        <p class="form-note" data-ar="هذا نموذج تجريبي لأغراض العرض فقط — إرسال هذا النموذج لن يصل إلى أحد.">This is a demo form for showcase purposes only — submitting it won't reach anyone.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="name" data-ar="الاسم">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email" data-ar="البريد الإلكتروني">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="destination" data-ar="الوجهة">Destination</label>
+            <input type="text" id="destination" name="destination">
+          </div>
+          <div class="field">
+            <label for="travelers" data-ar="عدد المسافرين">Travelers</label>
+            <input type="number" id="travelers" name="travelers" min="1">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message" data-ar="أخبرنا أكثر">Tell us more</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;" data-ar="إرسال">Send message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-word" data-ar="أمورو للسفر والسياحة">Amoro</span>
+        <p data-ar="استوديو سفر يصمم رحلات مخصصة عبر المتوسط والخليج وما وراءهما.">A travel studio designing tailor-made trips across the Mediterranean, the Gulf, and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-ar="استكشف">Explore</h5>
+        <ul>
+          <li><a href="destinations.html" data-ar="الوجهات">Destinations</a></li>
+          <li><a href="packages.html" data-ar="الباقات">Packages</a></li>
+          <li><a href="about.html" data-ar="من نحن">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-ar="تواصل">Get in touch</h5>
+        <ul>
+          <li><a href="mailto:hello@amoro-travel.demo">hello@amoro-travel.demo</a></li>
+          <li><a href="tel:+9647701234567" dir="ltr">+964 770 123 4567</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-ar="© ٢٠٢٦ أمورو. موقع تجريبي لأغراض العرض فقط.">© 2026 Amoro. A demo site for showcase purposes only.</span>
+      <span class="footer-credit" data-ar-html='بُني بواسطة <a href="https://simon-dagenhart.github.io/DagenWeb/" target="_blank" rel="noopener noreferrer">DagenWeb ↗</a>'>Built by <a href="https://simon-dagenhart.github.io/DagenWeb/" target="_blank" rel="noopener noreferrer">DagenWeb ↗</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
