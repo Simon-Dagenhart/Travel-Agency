@@ -402,22 +402,20 @@ textarea:focus-visible {
 }
 @keyframes wheel-spin { to { transform: rotate(360deg); } }
 
-/* Plane — a real departure arc: banks into the climb, eases through the
-   turn, levels off, and shrinks slightly as it gets farther away before
-   fading out for the loop. Shares the bus's 10s cycle so both read as
-   one coordinated scene rather than two unrelated loops. */
+/* Plane — a steady straight-line departure: it holds one heading the whole
+   way (nose aligned to its travel line, no banking) and shrinks slightly as
+   it gets farther away before fading out for the loop. Shares the bus's 10s
+   cycle so both read as one coordinated scene. */
 .scene-plane {
   animation: plane-fly 10s cubic-bezier(.37,0,.63,1) infinite;
-  transform-origin: 0px 4px;
+  transform-origin: 35px 5px;
 }
 @keyframes plane-fly {
-  0%   { transform: translate(0,0) rotate(-2deg) scale(0.92); opacity: 0; }
+  0%   { transform: translate(0,0) rotate(-20deg) scale(0.92); opacity: 0; }
   7%   { opacity: 1; }
-  32%  { transform: translate(150px,-66px) rotate(-15deg) scale(1); }
-  58%  { transform: translate(280px,-108px) rotate(-8deg) scale(0.94); }
-  84%  { transform: translate(356px,-128px) rotate(-3deg) scale(0.76); opacity: 0.65; }
+  84%  { transform: translate(360px,-128px) rotate(-20deg) scale(0.8); opacity: 0.65; }
   92%  { opacity: 0; }
-  100% { transform: translate(0,0) rotate(-2deg) scale(0.92); opacity: 0; }
+  100% { transform: translate(0,0) rotate(-20deg) scale(0.92); opacity: 0; }
 }
 
 /* Flight trail — a static path in world space (not attached to the
@@ -451,7 +449,7 @@ textarea:focus-visible {
   .scene-plane, .scene-flight-trail { animation: none !important; }
   .scene-glow { opacity: 0.09; }
   .scene-bus, .scene-bus-shadow { opacity: 1; transform: translateX(20px); }
-  .scene-plane { opacity: 1; transform: translate(150px,-66px) rotate(-15deg) scale(1); }
+  .scene-plane { opacity: 1; transform: translate(190px,-68px) rotate(-20deg) scale(0.9); }
   .scene-flight-trail { opacity: 0.5; stroke-dashoffset: 32; }
 }
 

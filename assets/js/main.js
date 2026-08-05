@@ -72,4 +72,76 @@ document.addEventListener('DOMContentLoaded', function () {
             applyLang(current === 'ar' ? 'en' : 'ar');
         });
     }
+
+    // Count-up for the experience stats. Each .stat-num (e.g. "12+", "8,500+",
+    // "4.9/5") is parsed into a target number plus its surrounding text, then
+    // animated from zero the first time the strip scrolls into view.
+    var nums = document.querySelectorAll('.stat-num');
+    if (nums.length) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var parse = function (el) {
+            var raw = el.textContent.trim();
+            var m = raw.match(/[\d,]+(?:\.\d+)?/);         // first number in the string
+            if (!m) return null;
+            var numStr = m[0];
+            return {
+                el: el,
+                target: parseFloat(numStr.replace(/,/g, '')),
+                decimals: (numStr.split('.')[1] || '').length,
+                comma: numStr.indexOf(',') !== -1,
+                prefix: raw.slice(0, m.index),
+                suffix: raw.slice(m.index + numStr.length)
+            };
+        };
+
+        var format = function (info, value) {
+            var body;
+            if (info.decimals > 0) {
+                body = value.toFixed(info.decimals);
+            } else {
+                var n = Math.round(value);
+                body = info.comma ? n.toLocaleString('en-US') : String(n);
+            }
+            return info.prefix + body + info.suffix;
+        };
+
+        var items = [];
+        nums.forEach(function (el) { var p = parse(el); if (p) items.push(p); });
+
+        if (reduce || !('IntersectionObserver' in window)) {
+            // Leave the final values already present in the HTML.
+        } else {
+            var run = function (info) {
+                var duration = 1400;
+                var start = null;
+                var tick = function (now) {
+                    if (start === null) start = now;
+                    var t = Math.min(1, (now - start) / duration);
+                    var eased = 1 - Math.pow(1 - t, 3);         // easeOutCubic
+                    info.el.textContent = format(info, info.target * eased);
+                    if (t < 1) requestAnimationFrame(tick);
+                    else info.el.textContent = format(info, info.target);
+                };
+                requestAnimationFrame(tick);
+            };
+
+            items.forEach(function (info) { info.el.textContent = format(info, 0); });
+
+            var strip = document.querySelector('.stat-strip') || document.querySelector('.stats-wrap');
+            var seen = false;
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting && !seen) {
+                        seen = true;
+                        items.forEach(run);
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            if (strip) obs.observe(strip);
+            else items.forEach(run);
+        }
+    }
 });
